@@ -6,6 +6,7 @@ A cinematic, responsive personal portfolio built with **Next.js App Router**, Re
 - `/` Home — hero, about (with photo), what I do, featured projects, short tech stack, journey (education), contact teaser
 - `/tech-stack` — full tech stack in detail with an interactive 3D sphere
 - `/projects` — all projects with filters, live demos, code links and a list of data notebooks
+- `/blog` — posts about the projects, one page each; add new posts in `lib/blog.ts`
 - `/contact` — all contact details (phone/WhatsApp, LinkedIn, GitHub, location, education)
 - `/lets-talk` — freelance page with a message builder that opens WhatsApp
 

@@ -10,7 +10,7 @@ export const SITE_URL = 'https://asar-universe.vercel.app';
 export const DS_PORTFOLIO = 'https://github.com/asarali0073-rgb/Data-Science-Projects-Portfolio';
 
 export const navLinks: [string, string][] = [
-  ['Home', '/'], ['Tech Stack', '/tech-stack'], ['Projects', '/projects'], ['Contact', '/contact']
+  ['Home', '/'], ['Tech Stack', '/tech-stack'], ['Projects', '/projects'], ['Blog', '/blog'], ['Contact', '/contact']
 ];
 
 // Items come from the CV's technical skills section and from the public GitHub projects.

@@ -5,7 +5,6 @@ import Reveal from '@/components/Reveal';
 import TiltCard from '@/components/TiltCard';
 import Typewriter from '@/components/Typewriter';
 import { HeroScene } from '@/components/Scenes';
-import HeroShowcase from '@/components/HeroShowcase';
 import ProjectCard from '@/components/ProjectCard';
 import { featuredProjects, notebooks, projects } from '@/lib/projects';
 import { GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_TEL, PHONE_WA, homeTech, sphereTech } from '@/lib/site';
@@ -56,7 +55,6 @@ export default function Home() {
           <a href={PHONE_TEL}><Phone size={16}/> {PHONE_DISPLAY}</a>
         </div>
       </div>
-      <HeroShowcase />
       <a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
     </section>
 
