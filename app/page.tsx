@@ -5,8 +5,9 @@ import Reveal from '@/components/Reveal';
 import TiltCard from '@/components/TiltCard';
 import Typewriter from '@/components/Typewriter';
 import { HeroScene } from '@/components/Scenes';
+import HeroShowcase from '@/components/HeroShowcase';
 import ProjectCard from '@/components/ProjectCard';
-import { featuredProjects, projects } from '@/lib/projects';
+import { featuredProjects, notebooks, projects } from '@/lib/projects';
 import { GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_TEL, PHONE_WA, homeTech, sphereTech } from '@/lib/site';
 
 const domains = [
@@ -24,6 +25,13 @@ const principles = [
 
 const typeWords = ['AI & Machine Learning', 'Generative AI & LLMs', 'Full-Stack Web Apps', 'Data Pipelines & Web Scraping'];
 const focus = ['AI Engineering', 'LLM-powered applications', 'Retrieval-Augmented Generation', 'Full-Stack Web (React, Node.js)', 'Intelligent Agents', 'Machine Learning Systems', 'AI APIs & Deployment'];
+
+const stats = [
+  { value: String(projects.length), label: 'Projects with public code' },
+  { value: String(projects.filter(p => p.demo).length), label: 'Websites live online' },
+  { value: String(notebooks.reduce((n, g) => n + g.items.length, 0)), label: 'Data & ML studies' },
+  { value: '17.5M', label: 'CAN-bus frames analysed' }
+];
 
 export default function Home() {
   return <main>
@@ -48,9 +56,11 @@ export default function Home() {
           <a href={PHONE_TEL}><Phone size={16}/> {PHONE_DISPLAY}</a>
         </div>
       </div>
-      <div className="hero-coordinate"><span>PORTAL 001</span><i/> <span>THE BEGINNING</span></div>
+      <HeroShowcase />
       <a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
     </section>
+
+    <section className="stats" aria-label="At a glance"><dl>{stats.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></section>
 
     <div className="marquee" aria-hidden="true"><div className="marquee-track">{[...sphereTech, ...sphereTech].map((t, i) => <span key={i}>{t}<i/></span>)}</div></div>
 
@@ -88,6 +98,8 @@ export default function Home() {
       <Reveal className="section-heading"><div><span className="section-index">06 / THE JOURNEY</span><h2>Always learning.<br/><em>Always building.</em></h2></div><p>Shaped by university study, self-directed learning, practical work and a commitment to keep moving forward.</p></Reveal>
       <Reveal className="journey-panel"><div className="journey-mark"><Layers3 size={30}/><span>THE FOUNDATION</span></div><div className="journey-details">
         <span className="journey-year">EDUCATION · UNDERGRADUATE</span><h3>Bachelor of Science in Software Engineering</h3><p>University of Kotli, Azad Jammu & Kashmir</p><p className="journey-sub">6th Semester · Expected graduation 2027</p>
+        <div className="journey-divider"/>
+        <span className="journey-year">INTERNSHIP · MACHINE LEARNING</span><h3>CodeAlpha</h3><p className="journey-sub">Built and evaluated three models: credit scoring, breast cancer prediction and handwritten character recognition with a CNN.</p>
         <div className="journey-divider"/>
         <span className="journey-year">BEYOND THE CLASSROOM</span><p className="journey-sub">About 1.5 years of self-directed, project-based learning across Python data workflows, web data collection, Transformer components and LLM applications.</p>
         <div className="journey-divider"/>
