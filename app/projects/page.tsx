@@ -1,25 +1,35 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
-import TiltCard from '@/components/TiltCard';
+import ProjectsBrowser from '@/components/ProjectsBrowser';
+import { notebooks } from '@/lib/projects';
+import { GITHUB } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Projects', description: 'Projects by Muhammad Usman — the showcase is coming soon.' };
-
-const areas = ['AI & LLM applications', 'Retrieval-Augmented Generation', 'Full-stack web development'];
+export const metadata: Metadata = { title: 'Projects', description: 'Projects by Muhammad Usman: AI assistants, machine learning, microservices, e-commerce and interactive websites, with live demos and source code.' };
 
 export default function ProjectsPage() {
   return <main>
-    <PageHero variant="cube" eyebrow="PROJECTS · COMING SOON" title={<>Something is<br/><span>being built.</span></>} text="My project showcase is on its way. I'm putting together a polished collection of selected work — it will appear here in about a month. Check back soon.">
-      <div className="build-bar" role="progressbar" aria-label="Showcase in preparation" aria-valuetext="In preparation"><i/></div>
-      <p className="build-note">PREPARING THE SHOWCASE…</p>
-      <div className="hero-actions"><Link className="button button-primary" href="/lets-talk">Have a project in mind? <ArrowUpRight size={16}/></Link><Link className="button button-ghost" href="/tech-stack">See what I work with <ArrowUpRight size={16}/></Link></div>
+    <PageHero variant="cube" eyebrow="PROJECTS · SELECTED WORK" title={<>Ideas, turned into<br/><span>working software.</span></>} text="AI tools, machine-learning studies, full-stack platforms and interactive websites. Every project links to its source code, and several can be tried live.">
+      <div className="hero-actions"><a className="button button-primary" href="#work">Browse projects <ArrowDown size={16}/></a><a className="button button-ghost" href={GITHUB} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile</a></div>
     </PageHero>
 
-    <section className="section-pad">
-      <Reveal className="section-heading"><div><span className="section-index">UPCOMING</span><h2>The showcase<br/><em>opens soon.</em></h2></div><p>Each project will come with the problem, the approach and what I learned building it. Areas you can expect:</p></Reveal>
-      <div className="soon-grid">{areas.map((a, i) => <TiltCard key={a}><Reveal className="domain-card soon-card"><div className="card-top"><span>PROJECT {String(i + 1).padStart(2, '0')}</span><Lock size={21}/></div><h3>Coming soon</h3><div className="skeleton"><i/><i/><i/></div><div className="tag-list"><span>{a}</span><span>UPCOMING</span></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>)}</div>
+    <section className="section-pad" id="work">
+      <Reveal className="section-heading"><div><span className="section-index">THE WORK</span><h2>What I&apos;ve<br/><em>been building.</em></h2></div><p>Filter by area, open a live demo, or read the code to see how each one is put together.</p></Reveal>
+      <ProjectsBrowser />
+    </section>
+
+    <section className="technology section-pad" id="notebooks">
+      <Reveal className="section-heading"><div><span className="section-index">NOTEBOOKS</span><h2>Data studies,<br/><em>one by one.</em></h2></div><p>The individual projects inside my internship and data science collections. Each opens its folder on GitHub.</p></Reveal>
+      <div className="notebook-groups">{notebooks.map(g => <Reveal key={g.group} className="notebook-group"><h3>{g.group}</h3>
+        <ul>{g.items.map(n => <li key={n.title}><a href={n.href} target="_blank" rel="noreferrer"><span><strong>{n.title}</strong>{n.text}</span><ArrowUpRight size={16}/></a></li>)}</ul>
+      </Reveal>)}</div>
+    </section>
+
+    <section className="contact section-pad">
+      <Reveal className="contact-inner"><div className="contact-glow" aria-hidden="true"/><h2>Need something<br/><em>like this?</em></h2><p>I&apos;m a freelancer open to new projects. Tell me what you want to build and we can work out the plan together.</p>
+        <div className="contact-actions"><Link className="button button-primary" href="/lets-talk">Let&apos;s talk <ArrowUpRight size={16}/></Link></div></Reveal>
     </section>
   </main>;
 }

@@ -23,6 +23,6 @@ export default function Navbar() {
       {navLinks.map(([label, href]) => <Link key={href} href={href} onClick={close} className={pathname === href ? 'active' : ''} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
       <Link className={`nav-contact ${pathname === '/lets-talk' ? 'active' : ''}`} href="/lets-talk" onClick={close}>Let&apos;s talk <ArrowUpRight size={14}/></Link>
     </nav>
-    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
+    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
   </header>;
 }
