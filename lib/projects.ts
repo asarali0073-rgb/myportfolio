@@ -27,7 +27,7 @@ export const projects: Project[] = [
     text: 'A cinematic landing page for a fictional coastal homebuilder, featuring a portfolio of villas and a visual guide to the building process.',
     points: ['Scroll-led presentation for the Cliff House', 'Villa gallery and construction stages', 'Smooth scrolling with Lenis'],
     stack: ['Next.js', 'React', 'JavaScript', 'Lenis'],
-    image: '/images/projects/saltline.svg', alt: 'Architectural illustration of a coastal villa overlooking the sea',
+    image: '/images/projects/saltline.webp', alt: 'Saltline Builders website showing a coastal house on a rocky cliff',
     repo: repo('house_builder'), demo: 'https://house-builder-wheat.vercel.app'
   },
   {
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     text: 'An immersive gym website with a scroll-driven visual experience, training zones and membership options.',
     points: ['Canvas-based film playback tied to scrolling', 'Training zone and coaching pages', 'Core, Pro and Elite membership presentation'],
     stack: ['Next.js', 'TypeScript', 'React', 'Canvas'],
-    image: '/images/projects/x-gym.svg', alt: 'Illustration of a warmly lit gym with a barbell and weight plates',
+    image: '/images/projects/x-gym.webp', alt: 'X GYM website artwork showing the warmly lit gym floor and training equipment',
     repo: repo('X-GYM'), demo: 'https://x-gym-alpha.vercel.app'
   },
   {
