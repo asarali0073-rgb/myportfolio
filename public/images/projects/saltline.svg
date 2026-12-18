@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#283b49"/><stop offset=".6" stop-color="#d5a680"/><stop offset="1" stop-color="#f2ce9d"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#799b9e"/><stop offset="1" stop-color="#243e49"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#263f49"/><stop offset=".55" stop-color="#8b9b91"/><stop offset="1" stop-color="#dfac70"/></linearGradient>
+    <linearGradient id="shade" x2="1" y2="0"><stop stop-color="#101c26" stop-opacity=".8"/><stop offset="1" stop-color="#101c26" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1120v390H0z"/>
+  <circle cx="900" cy="242" r="47" fill="#ffe0aa" opacity=".8"/>
+  <path fill="#657d82" d="m0 359 110-17 98 14 132-26 137 23 131-11 111 16 145-18 132 13 124-9v55H0z"/>
+  <path fill="url(#sea)" d="M0 370h1120v330H0z"/>
+  <g stroke="#b5b7a4" opacity=".38"><path d="M740 391h320m-241 18h268m-370 23h240m-50 22h213m-215 28h148"/></g>
+  <path fill="#59574d" d="m0 470 165-42 199 19 191 56 179 20 170 79 216 43v55H0z"/>
+  <path fill="#9d8b73" d="m0 549 230-74 229 47 234 25 158 58-270 64L0 666z"/>
+  <path fill="#d1b99a" d="m124 394 377-83 258 46-373 87z"/>
+  <path fill="#99836a" d="m124 394 262 50v121l-262-67z"/>
+  <path fill="#685f50" d="m386 444 373-87v111l-373 97z"/>
+  <path fill="url(#glass)" d="m402 451 339-79v85l-339 86z"/>
+  <g stroke="#403c33" stroke-width="7"><path d="m475 435 0 87m83-106v86m84-105v84"/></g>
+  <path fill="#dec6a7" d="m110 386 391-91 275 48-390 96z"/>
+  <path fill="#b39c7c" d="m110 386 276 53v12l-276-51zm276 53 390-96v12l-390 96z"/>
+  <path fill="#d5bd9c" d="m86 523 302 62 380-100 40 15-418 118-325-77z"/>
+  <path fill="#6d7974" d="m0 600 125-38 109 28 112 60-132 50H0z"/>
+  <path fill="#1c353d" d="m380 615 409-110 91 36-413 121z"/>
+  <path fill="#7da8a6" d="m408 615 379-101 67 26-384 111z"/>
+  <path fill="url(#shade)" d="M0 0h700v700H0z"/>
+  <g fill="#f2e3cf" font-family="Georgia,serif"><text x="54" y="75" font-size="22" letter-spacing="4">SALTLINE</text><text x="54" y="256" font-size="58">Cliff House</text></g>
+  <text x="57" y="290" fill="#e1d2bf" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">COASTAL ARCHITECTURE</text>
+</svg>

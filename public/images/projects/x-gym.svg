@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#171717"/><stop offset=".5" stop-color="#493127"/><stop offset="1" stop-color="#171514"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#eea467" stop-opacity=".75"/><stop offset="1" stop-color="#c96e37" stop-opacity="0"/></radialGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#9d9890"/><stop offset=".4" stop-color="#393738"/><stop offset=".65" stop-color="#69625d"/><stop offset="1" stop-color="#211f20"/></linearGradient>
+    <radialGradient id="plate"><stop stop-color="#504a46"/><stop offset=".5" stop-color="#252424"/><stop offset=".8" stop-color="#3d3733"/><stop offset="1" stop-color="#141313"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1120v700H0z"/>
+  <ellipse cx="795" cy="190" rx="410" ry="320" fill="url(#light)"/>
+  <g stroke="#2a2523" stroke-width="18" fill="none"><path d="M586 500V108l317 28v396M654 490V137m180 350V155M586 190l317 30"/></g>
+  <g stroke="#bd8256" stroke-width="4" opacity=".7"><path d="m544 75 340 31m-197-55 324 28"/></g>
+  <path fill="#242120" d="m0 515 580-54 540 68v171H0z"/>
+  <g stroke="#554039" stroke-width="2"><path d="m0 630 580-169 425 239M0 555l580-94 540 112M260 700l320-239 160 239"/></g>
+  <g transform="translate(580 416) rotate(-9)">
+    <rect x="-370" y="-13" width="740" height="26" rx="10" fill="url(#metal)"/>
+    <g fill="url(#plate)" stroke="#171616" stroke-width="5">
+      <ellipse cx="210" cy="0" rx="35" ry="105"/><ellipse cx="232" cy="0" rx="34" ry="102"/><ellipse cx="253" cy="0" rx="32" ry="94"/>
+      <ellipse cx="-227" cy="0" rx="47" ry="134"/><ellipse cx="-251" cy="0" rx="47" ry="130"/><ellipse cx="-275" cy="0" rx="46" ry="124"/>
+    </g>
+    <g fill="none" stroke="#746359" stroke-width="3"><ellipse cx="-275" cy="0" rx="34" ry="101"/><ellipse cx="253" cy="0" rx="23" ry="74"/></g>
+    <ellipse cx="-275" cy="0" rx="12" ry="28" fill="url(#metal)"/>
+    <rect x="-370" y="-10" width="95" height="20" rx="6" fill="url(#metal)"/>
+  </g>
+  <path fill="#151414" opacity=".45" d="M0 0h440v700H0z"/>
+  <g fill="#f6e9da" font-family="Arial,sans-serif" font-weight="700"><text x="54" y="76" font-size="28" letter-spacing="4">X GYM</text><text x="54" y="252" font-size="57">Stronger</text><text x="54" y="315" font-size="57">starts here.</text></g>
+  <text x="57" y="353" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#f0a870">PERFORMANCE</text>
+</svg>

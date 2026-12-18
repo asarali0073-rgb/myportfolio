@@ -23,11 +23,27 @@ const repo = (name: string) => `${GITHUB}/${name}`;
 // Order here is the order on the projects page.
 export const projects: Project[] = [
   {
+    slug: 'saltline-builders', title: 'Saltline Builders', kind: 'Coastal architecture website', category: 'Frontend',
+    text: 'A cinematic landing page for a fictional coastal homebuilder, featuring a portfolio of villas and a visual guide to the building process.',
+    points: ['Scroll-led presentation for the Cliff House', 'Villa gallery and construction stages', 'Smooth scrolling with Lenis'],
+    stack: ['Next.js', 'React', 'JavaScript', 'Lenis'],
+    image: '/images/projects/saltline.svg', alt: 'Architectural illustration of a coastal villa overlooking the sea',
+    repo: repo('house_builder'), demo: 'https://house-builder-wheat.vercel.app'
+  },
+  {
+    slug: 'x-gym', title: 'X GYM', kind: 'Interactive fitness website', category: 'Frontend',
+    text: 'An immersive gym website with a scroll-driven visual experience, training zones and membership options.',
+    points: ['Canvas-based film playback tied to scrolling', 'Training zone and coaching pages', 'Core, Pro and Elite membership presentation'],
+    stack: ['Next.js', 'TypeScript', 'React', 'Canvas'],
+    image: '/images/projects/x-gym.svg', alt: 'Illustration of a warmly lit gym with a barbell and weight plates',
+    repo: repo('X-GYM'), demo: 'https://x-gym-alpha.vercel.app'
+  },
+  {
     slug: 'asar-ai', title: 'ASAR-AI', kind: 'AI study companion', category: 'AI & Data', featured: true,
     text: 'A mobile and web assistant for students: classes, tasks, notes and reminders in one place, with an AI chat that can act on them.',
     points: ['The assistant proposes changes and nothing is saved until the user confirms', 'Local-first storage: SQLite on mobile, browser storage on the web', 'FastAPI backend with LangGraph and swappable LLM providers'],
     stack: ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'LangGraph', 'SQLite'],
-    image: '/images/projects/asar-ai.webp', alt: 'ASAR-AI home screen with greeting, AI assistant shortcut and particle orb', repo: repo('ASAR-AI')
+    image: '/images/projects/asar-ai.webp', alt: 'ASAR-AI home screen with greeting, AI assistant shortcut and particle orb', repo: repo('ASAR-AI'), demo: 'https://asar-ai-gold.vercel.app'
   },
   {
     slug: 'can-ids', title: 'CAN Bus Intrusion Detection', kind: 'Automotive security · ML', category: 'AI & Data', featured: true,
