@@ -5,6 +5,7 @@ import {
   Download, FolderGit2, Github, Globe2, GraduationCap, Linkedin, MapPin, MessageCircle,
 } from 'lucide-react';
 import ContactCTA from '@/components/ContactCTA';
+import MotionHero from '@/components/home/MotionHero';
 import ProjectCard from '@/components/ProjectCard';
 import { featuredProjects, notebooks, projects } from '@/lib/projects';
 import { posts, readingTime } from '@/lib/blog';
@@ -20,29 +21,21 @@ const stats = [
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero" aria-labelledby="intro">
-        <div className="hero-art" aria-hidden="true">
-          <Image src="/images/ai-universe-portal.webp" width={1920} height={1104} alt=""
-            priority unoptimized />
+      <MotionHero>
+        <div className="availability"><span /> Available for freelance work</div>
+        <h1 id="intro">Muhammad Usman<span>.</span></h1>
+        <p className="role">AI &amp; Full-Stack Developer</p>
+        <p className="lead">I build AI assistants, machine learning tools and web apps that help people organise their work and make sense of data.</p>
+        <div className="actions">
+          <a className="button primary" href="#projects">View projects <ArrowDown size={16} /></a>
+          <a className="button secondary" href={CV_URL} download><Download size={16} /> Download CV</a>
         </div>
-        <div className="wrap">
-          <div className="hero-copy">
-            <div className="availability"><span /> Available for freelance work</div>
-            <h1 id="intro">Muhammad Usman<span>.</span></h1>
-            <p className="role gradient">AI &amp; Full-Stack Developer</p>
-            <p className="lead">I build AI assistants, machine learning tools and web apps that help people organise their work and make sense of data.</p>
-            <div className="actions">
-              <a className="button primary" href="#projects">View projects <ArrowDown size={18} /></a>
-              <a className="button secondary" href={CV_URL} download><Download size={18} /> Download CV</a>
-            </div>
-            <div className="socials">
-              <a href={GITHUB} target="_blank" rel="noreferrer"><Github /> GitHub</a>
-              <a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin /> LinkedIn</a>
-              <a href={PHONE_WA} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp</a>
-            </div>
-          </div>
+        <div className="socials">
+          <a href={GITHUB} target="_blank" rel="noreferrer"><Github /> GitHub</a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin /> LinkedIn</a>
+          <a href={PHONE_WA} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp</a>
         </div>
-      </section>
+      </MotionHero>
 
       <nav className="stats" aria-label="Portfolio at a glance">
         <div className="wrap">
