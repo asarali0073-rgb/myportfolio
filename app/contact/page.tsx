@@ -1,31 +1,38 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, Github, GraduationCap, Linkedin, MapPin, MessageCircle, Phone, Briefcase, FolderGit2 } from 'lucide-react';
+import { ArrowUpRight, Download, FolderGit2, Github, Linkedin, MapPin, MessageCircle, Phone } from 'lucide-react';
 import PageHero from '@/components/PageHero';
-import Reveal from '@/components/Reveal';
-import TiltCard from '@/components/TiltCard';
-import { DS_PORTFOLIO, GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_TEL, PHONE_WA } from '@/lib/site';
+import { CV_URL, DS_PORTFOLIO, GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_TEL, PHONE_WA } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Contact', description: 'Contact Muhammad Usman — phone, WhatsApp, LinkedIn and GitHub. Freelancer open to new projects.' };
+export const metadata: Metadata = {
+  title: 'Contact', description: 'Reach Muhammad Usman by phone, WhatsApp or LinkedIn to discuss a freelance project or collaboration.'
+};
+
+const channels = [
+  { icon: MessageCircle, title: 'WhatsApp', description: 'Start a conversation', url: PHONE_WA },
+  { icon: Phone, title: 'Phone', description: PHONE_DISPLAY, url: PHONE_TEL },
+  { icon: Linkedin, title: 'LinkedIn', description: 'Muhammad Usman', url: LINKEDIN },
+  { icon: Github, title: 'GitHub', description: 'asarali0073-rgb', url: GITHUB },
+  { icon: FolderGit2, title: 'Data science', description: 'Browse notebooks on GitHub', url: DS_PORTFOLIO },
+  { icon: Download, title: 'Download CV', description: 'Experience and education · PDF', url: CV_URL },
+];
 
 export default function ContactPage() {
-  return <main>
-    <PageHero variant="rings" eyebrow="CONTACT · ALL DETAILS" title={<>Let&apos;s get<br/>in <span>touch.</span></>} text="Everything you need to reach me in one place — call, message on WhatsApp, or connect on LinkedIn and GitHub.">
-      <div className="hero-actions"><a className="button button-primary" href={PHONE_TEL}>Call {PHONE_DISPLAY} <Phone size={16}/></a><a className="button button-ghost" href={PHONE_WA} target="_blank" rel="noreferrer">WhatsApp <MessageCircle size={16}/></a></div>
-    </PageHero>
-
-    <section className="section-pad">
-      <Reveal className="section-heading"><div><span className="section-index">REACH ME</span><h2>Pick the channel<br/><em>that suits you.</em></h2></div><p>I&apos;m a freelancer open to new projects. WhatsApp or a call is the fastest way to reach me.</p></Reveal>
-      <div className="domain-grid three">
-        <TiltCard><Reveal className="domain-card info-card"><div className="card-top"><span>PHONE · WHATSAPP</span><Phone size={23}/></div><h3>{PHONE_DISPLAY}</h3><p>Call or message me directly on WhatsApp.</p><div className="tag-list"><a className="button button-primary" href={PHONE_TEL}>Call <Phone size={14}/></a><a className="button button-ghost" href={PHONE_WA} target="_blank" rel="noreferrer">WhatsApp <MessageCircle size={14}/></a></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>
-        <TiltCard><Reveal className="domain-card info-card"><div className="card-top"><span>LINKEDIN</span><Linkedin size={23}/></div><h3>Muhammad Usman</h3><p>Connect with me professionally.</p><div className="tag-list"><a className="button button-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">Open LinkedIn <ArrowUpRight size={14}/></a></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>
-        <TiltCard><Reveal className="domain-card info-card"><div className="card-top"><span>GITHUB</span><Github size={23}/></div><h3>asarali0073-rgb</h3><p>Code, experiments and notebooks.</p><div className="tag-list"><a className="button button-ghost" href={GITHUB} target="_blank" rel="noreferrer">Open GitHub <ArrowUpRight size={14}/></a></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>
-        <TiltCard><Reveal className="domain-card info-card"><div className="card-top"><span>DATA SCIENCE</span><FolderGit2 size={23}/></div><h3>Data Science Projects Portfolio</h3><p>A GitHub collection of my data science work.</p><div className="tag-list"><a className="button button-ghost" href={DS_PORTFOLIO} target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight size={14}/></a></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>
-        <TiltCard><Reveal className="domain-card info-card"><div className="card-top"><span>LOCATION</span><MapPin size={23}/></div><h3>Kotli, Azad Kashmir</h3><p>Azad Jammu &amp; Kashmir, Pakistan — working with clients remotely.</p><div className="tag-list"><span>PAKISTAN</span><span>REMOTE-FRIENDLY</span></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>
-        <TiltCard><Reveal className="domain-card info-card"><div className="card-top"><span>AVAILABILITY</span><Briefcase size={23}/></div><h3>Freelancer · Open for projects</h3><p>Software Engineering undergraduate working on AI, LLM applications, data and full-stack web.</p><div className="tag-list"><Link className="button button-primary" href="/lets-talk">Let&apos;s talk <ArrowUpRight size={14}/></Link></div><div className="card-orbit" aria-hidden="true"/></Reveal></TiltCard>
-      </div>
-
-      <Reveal className="edu-strip"><GraduationCap size={22}/><div><span className="journey-year">EDUCATION</span><h3>BS Software Engineering — Undergraduate</h3><p>University of Kotli, Azad Jammu &amp; Kashmir · 6th Semester · Expected graduation 2027</p></div></Reveal>
-    </section>
-  </main>;
+  return (
+    <main id="main">
+      <PageHero variant="rings" title="Get in touch" text="I’m available for remote freelance projects and collaborations. If you have a brief in mind, send me a few details.">
+        <div className="actions">
+          <Link className="button primary" href="/lets-talk">Start a project <ArrowUpRight size={17} /></Link>
+          <span className="location"><MapPin size={17} /> Kotli, Pakistan</span>
+        </div>
+      </PageHero>
+      <section aria-label="Contact details and profiles" className="wrap section catalogue channels">
+        {channels.map(({ icon: Icon, title, description, url }) => (
+          <a key={url} href={url} download={url === CV_URL} target={url.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">
+            <Icon /><span><strong>{title}</strong>{description}</span><ArrowUpRight size={18} />
+          </a>
+        ))}
+      </section>
+    </main>
+  );
 }

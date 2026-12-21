@@ -29,7 +29,7 @@ export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   const more = posts.filter(x => x.slug !== post.slug);
-  return <main>
+  return <main id="main">
     <article className="article">
       <Link className="article-back" href="/blog"><ArrowLeft size={16}/> All posts</Link>
       <h1>{post.title}</h1>
@@ -37,7 +37,7 @@ export default async function PostPage({ params }: Props) {
       <p className="post-meta"><span>{post.topic}</span><span>Muhammad Usman</span><time dateTime={post.date}>{formatDate(post.date)}</time><span>{readingTime(post)}</span></p>
       <div className="article-image"><Image src={post.image} alt={post.alt} fill priority sizes="(max-width: 860px) 90vw, 760px"/></div>
       <div className="article-body">{post.body.map((b, i) => <BlockView key={i} block={b}/>)}</div>
-      <div className="article-end"><p>This post is about <strong>{post.project.name}</strong>. The source code is public.</p><a className="button button-primary" href={post.project.href} target="_blank" rel="noreferrer"><Github size={15}/> View code</a></div>
+      <div className="article-end"><strong>{post.project.name}</strong><a className="button primary" href={post.project.href} target="_blank" rel="noreferrer"><Github size={16}/> View code</a></div>
       <nav className="article-more" aria-label="More posts"><h2>More posts</h2>{more.map(x => <Link key={x.slug} href={`/blog/${x.slug}`}>{x.title} <ArrowUpRight size={16}/></Link>)}</nav>
     </article>
   </main>;

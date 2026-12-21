@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { createRenderer } from './renderer';
 
 const FONT = '500 30px "DM Mono", ui-monospace, Menlo, monospace';
 
@@ -18,7 +19,7 @@ function drawLabel(canvas: HTMLCanvasElement, text: string) {
   g.fillStyle = '#eafdfb';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(text, canvas.width / 2, canvas.height / 2 + 1);
+  g.fillText(text, canvas.width / 2, canvas.height / 2 + 1, canvas.width - 22);
 }
 
 export default function TechSphere({ items }: { items: string[] }) {
@@ -27,14 +28,9 @@ export default function TechSphere({ items }: { items: string[] }) {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    } catch {
-      return;
-    }
+    const renderer = createRenderer();
+    if (!renderer) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -77,7 +73,7 @@ export default function TechSphere({ items }: { items: string[] }) {
       const tex = new THREE.CanvasTexture(canvas);
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
       sprite.position.copy(p);
-      sprite.scale.set(1.6, 0.4, 1);
+      sprite.scale.set(canvas.width / 210, canvas.height / 210, 1);
       group.add(sprite);
       labels.push({ sprite, canvas, tex, text });
     });
@@ -96,11 +92,10 @@ export default function TechSphere({ items }: { items: string[] }) {
       camera.aspect = w / h;
       camera.position.set(0, 0, 8.2 * Math.max(1, 1.05 / camera.aspect));
       camera.updateProjectionMatrix();
-      if (reduce) renderer.render(scene, camera);
+      if (reduce) render();
     };
     const ro = new ResizeObserver(resize);
     ro.observe(mount);
-    resize();
 
     let dragging = false, lastX = 0, lastY = 0, vy = 0;
     const down = (e: PointerEvent) => { dragging = true; lastX = e.clientX; lastY = e.clientY; mount.setPointerCapture(e.pointerId); mount.classList.add('is-dragging'); };
@@ -111,7 +106,7 @@ export default function TechSphere({ items }: { items: string[] }) {
       group.rotation.x = Math.max(-1, Math.min(1, group.rotation.x + (e.clientY - lastY) * 0.004));
       lastX = e.clientX;
       lastY = e.clientY;
-      if (reduce) renderer.render(scene, camera);
+      if (reduce) render();
     };
     const up = () => { dragging = false; mount.classList.remove('is-dragging'); };
     mount.addEventListener('pointerdown', down);
@@ -121,13 +116,13 @@ export default function TechSphere({ items }: { items: string[] }) {
 
     const v = new THREE.Vector3();
     const render = () => {
-      if (!dragging) { vy *= 0.95; group.rotation.y += 0.0035 + vy; }
+      if (!dragging && !reduce) { vy *= 0.95; group.rotation.y += 0.0035 + vy; }
       group.updateMatrixWorld(true);
       labels.forEach(({ sprite }) => {
         sprite.getWorldPosition(v);
-        const f = (v.z + R) / (2 * R);
-        sprite.material.opacity = 0.18 + 0.82 * f;
-        sprite.scale.set(1.6 * (0.85 + 0.3 * f), 0.4 * (0.85 + 0.3 * f), 1);
+        // Fade the far side out so labels never show through the globe.
+        sprite.visible = v.z > 0;
+        sprite.material.opacity = THREE.MathUtils.smoothstep(v.z, 0, R * 0.6);
       });
       renderer.render(scene, camera);
     };
@@ -140,8 +135,8 @@ export default function TechSphere({ items }: { items: string[] }) {
     io.observe(mount);
     const onVis = () => { if (document.hidden) stop(); else start(); };
     document.addEventListener('visibilitychange', onVis);
+    resize();
     start();
-    if (reduce) render();
 
     return () => {
       stop();
@@ -152,7 +147,7 @@ export default function TechSphere({ items }: { items: string[] }) {
       mount.removeEventListener('pointermove', move);
       mount.removeEventListener('pointerup', up);
       mount.removeEventListener('pointercancel', up);
-      labels.forEach((l) => { l.tex.dispose(); l.sprite.material.dispose(); });
+      labels.forEach((l) => l.tex.dispose());
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.geometry) m.geometry.dispose();

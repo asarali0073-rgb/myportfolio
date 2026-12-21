@@ -1,28 +1,66 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { navLinks } from '@/lib/site';
+import Brand from './Brand';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
   const close = () => setOpen(false);
-  return <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
-    <Link className="brand" href="/" aria-label="ASAR home" onClick={close}>ASAR<span>.</span><small>THE AI UNIVERSE</small></Link>
-    <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
-      {navLinks.map(([label, href]) => <Link key={href} href={href} onClick={close} className={pathname === href || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'active' : ''} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
-      <Link className={`nav-contact ${pathname === '/lets-talk' ? 'active' : ''}`} href="/lets-talk" onClick={close}>Let&apos;s talk <ArrowUpRight size={14}/></Link>
-    </nav>
-    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
-  </header>;
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) close();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia('(min-width: 801px)');
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [open]);
+
+  return (
+    <header className="site-header" ref={header}>
+      <div className="wrap header-inner">
+        <Brand onClick={close} />
+        <button className="menu-toggle" ref={toggle} type="button" onClick={() => setOpen(!open)}
+          aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close menu' : 'Open menu'}>
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="main-nav" className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
+          {navLinks.map(([label, href]) => {
+            const current = pathname === href || (href !== '/' && pathname.startsWith(href + '/'));
+            return (
+              <Link key={href} href={href} onClick={close}
+                aria-current={current ? pathname === href ? 'page' : 'location' : undefined}>
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+        <Link className="nav-contact" href="/lets-talk" onClick={close}>
+          Let’s talk <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </header>
+  );
 }

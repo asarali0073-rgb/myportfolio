@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { createRenderer } from './renderer';
 
-export type PageVariant = 'stars' | 'cube' | 'rings' | 'wave';
+export type PageVariant = 'stars' | 'cube' | 'rings';
 
 function makeDot() {
   const c = document.createElement('canvas');
@@ -23,14 +24,9 @@ export default function PageCanvas({ variant }: { variant: PageVariant }) {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    } catch {
-      return;
-    }
+    const renderer = createRenderer();
+    if (!renderer) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -52,7 +48,7 @@ export default function PageCanvas({ variant }: { variant: PageVariant }) {
     };
 
     // shared starfield
-    const N = variant === 'wave' ? 700 : 1200;
+    const N = 1200;
     const pos = new Float32Array(N * 3);
     const col = new Float32Array(N * 3);
     const cA = new THREE.Color(PURPLE);
@@ -125,51 +121,13 @@ export default function PageCanvas({ variant }: { variant: PageVariant }) {
       });
     }
 
-    if (variant === 'wave') {
-      const cols = 64, rows = 36, sp = 0.44;
-      const wp = new Float32Array(cols * rows * 3);
-      const wc = new Float32Array(cols * rows * 3);
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const k = (j * cols + i) * 3;
-        wp[k] = (i - cols / 2) * sp;
-        wp[k + 2] = (j - rows / 2) * sp;
-      }
-      const wg = new THREE.BufferGeometry();
-      wg.setAttribute('position', new THREE.BufferAttribute(wp, 3));
-      wg.setAttribute('color', new THREE.BufferAttribute(wc, 3));
-      const wave = new THREE.Points(wg, new THREE.PointsMaterial({ size: 0.12, map: dot, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
-      wave.rotation.x = -0.3;
-      group.add(wave);
-      const c1 = new THREE.Color(PURPLE), c2 = new THREE.Color(CYAN), c = new THREE.Color();
-      const step = (t: number) => {
-        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-          const k = (j * cols + i) * 3;
-          const x = wp[k], z = wp[k + 2];
-          const y = Math.sin(x * 0.5 + t * 1.2) * 0.5 + Math.cos(z * 0.6 + t * 0.9) * 0.45 + Math.sin((x + z) * 0.3 - t * 0.7) * 0.3;
-          wp[k + 1] = y;
-          c.copy(c1).lerp(c2, (y + 1.2) / 2.4).multiplyScalar(0.55 + (y + 1.2) * 0.25);
-          wc[k] = c.r; wc[k + 1] = c.g; wc[k + 2] = c.b;
-        }
-        wg.attributes.position.needsUpdate = true;
-        wg.attributes.color.needsUpdate = true;
-      };
-      updates.push(step);
-    }
-
-    const place = (w: number) => {
-      if (variant === 'wave') { group.position.set(0, -3.4, -3); group.scale.setScalar(w > 900 ? 1 : 0.8); return; }
-      if (variant === 'stars') { group.visible = false; return; }
-      if (w > 900) { group.position.set(3.7, -0.1, 0); group.scale.setScalar(1); }
-      else if (w > 650) { group.position.set(2.2, -0.2, 0); group.scale.setScalar(0.8); }
-      else { group.position.set(0.8, 0.2, -2.5); group.scale.setScalar(0.7); }
-    };
     const resize = () => {
       const w = mount.clientWidth || 1;
       const h = mount.clientHeight || 1;
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      place(w);
+      group.scale.setScalar(Math.min(1, camera.aspect * 0.82));
       if (reduce) { updates.forEach((u) => u(2)); renderer.render(scene, camera); }
     };
     const ro = new ResizeObserver(resize);
@@ -180,14 +138,14 @@ export default function PageCanvas({ variant }: { variant: PageVariant }) {
     const onMove = (e: PointerEvent) => { tx = (e.clientX / window.innerWidth) * 2 - 1; ty = (e.clientY / window.innerHeight) * 2 - 1; };
     window.addEventListener('pointermove', onMove, { passive: true });
 
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
     let raf = 0, visible = true;
     const render = () => {
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startTime) / 1000;
       updates.forEach((u) => u(t));
       mx += (tx - mx) * 0.04;
       my += (ty - my) * 0.04;
-      group.rotation.set(variant === 'wave' ? 0 : my * 0.3, variant === 'wave' ? mx * 0.15 : mx * 0.5, 0);
+      group.rotation.set(my * 0.3, mx * 0.5, 0);
       camera.position.set(mx * 0.6, -my * 0.4, 10);
       camera.lookAt(0, 0, 0);
       renderer.render(scene, camera);

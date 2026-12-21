@@ -1,35 +1,56 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Github } from 'lucide-react';
 import PageHero from '@/components/PageHero';
-import Reveal from '@/components/Reveal';
+import ContactCTA from '@/components/ContactCTA';
+import ProjectCard from '@/components/ProjectCard';
 import ProjectsBrowser from '@/components/ProjectsBrowser';
-import { notebooks } from '@/lib/projects';
+import { projects, notebooks } from '@/lib/projects';
 import { GITHUB } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Projects', description: 'Projects by Muhammad Usman: AI assistants, machine learning, microservices, e-commerce and interactive websites, with live demos and source code.' };
+export const metadata: Metadata = {
+  title: 'Projects',
+  description: 'Explore Muhammad Usman’s AI assistants, machine learning studies and web apps. Search by technology, try live demos and browse the source code.'
+};
 
 export default function ProjectsPage() {
-  return <main>
-    <PageHero variant="cube" eyebrow="PROJECTS · SELECTED WORK" title={<>Ideas, turned into<br/><span>working software.</span></>} text="AI tools, machine-learning studies, full-stack platforms and interactive websites. Every project links to its source code, and several can be tried live.">
-      <div className="hero-actions"><a className="button button-primary" href="#work">Browse projects <ArrowDown size={16}/></a><a className="button button-ghost" href={GITHUB} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile</a></div>
-    </PageHero>
+  return (
+    <main id="main">
+      <PageHero variant="cube" title="Projects" text="Explore my web apps, AI assistants and data projects. Select a project for technical details and case studies.">
+        <div className="actions">
+          <a className="text-link" href={GITHUB} target="_blank" rel="noreferrer"><Github /> GitHub profile <ArrowUpRight /></a>
+          <a className="text-link" href="#notebooks">Data studies <ArrowDown /></a>
+        </div>
+      </PageHero>
+      <section className="wrap section catalogue" id="work" aria-label="Project library">
+        <h2 className="sr-only">Project library</h2>
+        <Suspense fallback={<div className="project-grid">{projects.map(p => <ProjectCard key={p.slug} project={p} />)}</div>}>
+          <ProjectsBrowser />
+        </Suspense>
+      </section>
 
-    <section className="section-pad" id="work">
-      <Reveal className="section-heading"><div><span className="section-index">THE WORK</span><h2>What I&apos;ve<br/><em>been building.</em></h2></div><p>Filter by area, open a live demo, or read the code to see how each one is put together.</p></Reveal>
-      <ProjectsBrowser />
-    </section>
-
-    <section className="technology section-pad" id="notebooks">
-      <Reveal className="section-heading"><div><span className="section-index">NOTEBOOKS</span><h2>Data studies,<br/><em>one by one.</em></h2></div><p>The individual projects inside my internship and data science collections. Each opens its folder on GitHub.</p></Reveal>
-      <div className="notebook-groups">{notebooks.map(g => <Reveal key={g.group} className="notebook-group"><h3>{g.group}</h3>
-        <ul>{g.items.map(n => <li key={n.title}><a href={n.href} target="_blank" rel="noreferrer"><span><strong>{n.title}</strong>{n.text}</span><ArrowUpRight size={16}/></a></li>)}</ul>
-      </Reveal>)}</div>
-    </section>
-
-    <section className="contact section-pad">
-      <Reveal className="contact-inner"><div className="contact-glow" aria-hidden="true"/><h2>Need something<br/><em>like this?</em></h2><p>I&apos;m a freelancer open to new projects. Tell me what you want to build and we can work out the plan together.</p>
-        <div className="contact-actions"><Link className="button button-primary" href="/lets-talk">Let&apos;s talk <ArrowUpRight size={16}/></Link></div></Reveal>
-    </section>
-  </main>;
+      <section className="band" id="notebooks">
+        <div className="wrap section">
+          <div className="heading"><h2>Data &amp; ML studies</h2></div>
+          <div className="notebook-groups">
+            {notebooks.map(group => (
+              <div key={group.group} className="notebook-group">
+                <h3>{group.group}</h3>
+                <ul>
+                  {group.items.map(item => (
+                    <li key={item.title}>
+                      <a href={item.href} target="_blank" rel="noreferrer">
+                        <span><strong>{item.title}</strong>{item.text}</span><ArrowUpRight size={17} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <ContactCTA />
+    </main>
+  );
 }

@@ -1,17 +1,22 @@
 'use client';
+
 import { useEffect, useRef } from 'react';
 
 export default function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const on = () => {
-      const h = document.documentElement;
-      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-      if (ref.current) ref.current.style.transform = `scaleX(${Math.min(1, p)})`;
+    const update = () => {
+      const root = document.documentElement;
+      const fraction = root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight);
+      if (ref.current) ref.current.style.transform = 'scaleX(' + Math.max(0, Math.min(1, fraction)) + ')';
     };
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      resize.disconnect();
+      window.removeEventListener('scroll', update);
+    };
   }, []);
   return <div ref={ref} className="scroll-progress" aria-hidden="true" />;
 }
