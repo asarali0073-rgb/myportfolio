@@ -48,7 +48,7 @@ export const projects: Project[] = [
     image: '/images/projects/asar-ai.webp', alt: 'ASAR-AI home screen with greeting, AI assistant shortcut and particle orb', repo: repo('ASAR-AI'), demo: 'https://asar-ai-gold.vercel.app'
   },
   {
-    slug: 'can-ids', title: 'CAN Bus Intrusion Detection', kind: 'Automotive security · ML', category: 'AI & Data', featured: true,
+    slug: 'can-ids', title: 'CAN Bus Intrusion Detection', kind: 'Automotive security · ML', category: 'AI & Data',
     text: 'Four machine learning models flag suspicious messages in a vehicle’s CAN bus logs for review in Streamlit.',
     article: 'detecting-car-network-attacks',
     points: ['Processed about 17.5 million CAN frames', 'Compared eight algorithms on each of four attack datasets', 'Used message timing to help distinguish injected frames from normal traffic'],
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     image: '/images/projects/kotlimenu.webp', alt: 'KotliMenu admin login screen with a 3D serving dish', repo: repo('kotlimenu')
   },
   {
-    slug: 'securelux', title: 'SecureLux', kind: 'Smart-lock storefront', category: 'Full-Stack', featured: true,
+    slug: 'securelux', title: 'SecureLux', kind: 'Smart-lock storefront', category: 'Full-Stack',
     text: 'A product site for smart door locks, led by an interactive 3D lock that visitors can rotate and unlock in the browser.',
     points: ['Procedural 3D lock built with three.js', 'Password-protected admin panel for products and photos', 'Supabase database and image storage'],
     stack: ['Next.js', 'TypeScript', 'three.js', 'Supabase', 'Framer Motion'],

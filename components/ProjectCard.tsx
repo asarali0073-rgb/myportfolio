@@ -19,23 +19,28 @@ function ProjectLinks({ project: p }: { project: Project }) {
   );
 }
 
-export default function ProjectCard({ project: p }: { project: Project }) {
+export default function ProjectCard({ project: p, compact = false }: { project: Project; compact?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <article className="project-card">
       <div className="project-shot">
-        <Image src={p.image} alt={p.alt} fill sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 395px" />
+        <Image src={p.image} alt={p.alt} fill
+          sizes={compact ? '(max-width: 700px) 90vw, (max-width: 1410px) 44vw, 590px' : '(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 395px'} />
       </div>
       <div className="project-body">
-        <span className="label">{p.category}</span>
+        {!compact && <span className="label">{p.category}</span>}
         <h3>
           <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
             {p.title}<ArrowUpRight size={20} />
           </button>
         </h3>
-        <p>{p.text}</p>
-        <div className="tags">{p.stack.slice(0, 3).map(t => <span key={t}>{t}</span>)}</div>
-        <ProjectLinks project={p} />
+        {compact ? <p>{p.kind}</p> : (
+          <>
+            <p>{p.text}</p>
+            <div className="tags">{p.stack.slice(0, 3).map(t => <span key={t}>{t}</span>)}</div>
+            <ProjectLinks project={p} />
+          </>
+        )}
       </div>
       <dialog ref={dialog} className="project-detail" aria-labelledby={p.slug + '-title'}
         onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
