@@ -1,7 +1,8 @@
 'use client';
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, MousePointer2, Pause, Play, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, Pause, Play, X } from 'lucide-react';
+import { GITHUB, LINKEDIN } from '@/lib/site';
 import styles from './motion.module.css';
 
 const filters = ['All', 'Light', 'Physics', 'Glass', 'Grid', 'Motion', 'Volumes', 'Particles', 'Capture', 'Render'];
@@ -13,6 +14,11 @@ const clips = [
 ];
 type Clip = typeof clips[number];
 type Cloud = ReturnType<typeof import('./particles').createParticles>;
+const forms = [
+  { name: 'Flux ring', poster: 'cloud' },
+  { name: 'Pulse sphere', poster: 'sphere' },
+  { name: 'Trefoil', poster: 'trefoil' },
+];
 
 function MotionIndex({ playing, open }: { playing: boolean; open: (clip: Clip) => void }) {
   const [tag, setTag] = useState('All');
@@ -54,13 +60,18 @@ function MotionIndex({ playing, open }: { playing: boolean; open: (clip: Clip) =
 export default function MotionHero({ children }: { children: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
   const mount = useRef<HTMLDivElement>(null);
+  const lab = useRef<HTMLDialogElement>(null);
+  const labMount = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [shape, setShape] = useState(0);
   const [clip, setClip] = useState<Clip | null>(null);
   const [mobile, setMobile] = useState<boolean>();
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(true);
   const [cloud, setCloud] = useState<Cloud>();
   const playing = visible && !paused && !clip;
+  const form = forms[shape];
   // Load Three.js on first play. Keep the current frame when playback stops.
   const loadCloud = playing || cloud !== undefined;
 
@@ -104,29 +115,78 @@ export default function MotionHero({ children }: { children: ReactNode }) {
   }, [mobile, loadCloud]);
 
   useEffect(() => {
+    cloud?.attach(expanded ? labMount.current! : mount.current!);
+  }, [cloud, expanded]);
+
+  useEffect(() => {
+    cloud?.setShape(shape);
+  }, [cloud, shape]);
+
+  useEffect(() => {
     if (playing) cloud?.play();
     else cloud?.pause();
   }, [playing, cloud]);
 
+  const poster = { backgroundImage: `url(/motion/${form.poster}.webp)` };
+  const controls = (inLab: boolean) => (
+    <div className={styles.controls} role="group" aria-label="3D artwork controls">
+      <button type="button" aria-label="Previous artwork"
+        onClick={() => setShape((shape + forms.length - 1) % forms.length)}><ArrowLeft /></button>
+      <span className={styles.formName} aria-live="polite" aria-atomic="true">
+        <span>0{shape + 1}</span> {form.name}
+      </span>
+      <button type="button" aria-label="Next artwork"
+        onClick={() => setShape((shape + 1) % forms.length)}><ArrowRight /></button>
+      {(cloud !== null || (inLab && !mobile)) && (
+        <button type="button" onClick={() => setPaused(!paused)}
+          aria-label={paused ? 'Play motion' : 'Pause motion'} title={paused ? 'Play motion' : 'Pause motion'}>
+          {paused ? <Play /> : <Pause />}
+        </button>
+      )}
+      {!inLab && (
+        <button type="button" className={styles.expand} aria-haspopup="dialog"
+          onClick={() => { lab.current?.showModal(); setExpanded(true); }}>
+          <Expand /> Motion lab
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <section ref={hero} className={`hero ${styles.hero}`} aria-labelledby="intro">
-      {mobile === false && <MotionIndex playing={playing} open={item => {
-        setClip(item);
-        dialog.current?.showModal();
-      }} />}
-      <div className={styles.stage} aria-hidden="true">
-        <div ref={mount} className={styles.cloud} />
-      </div>
       <div className={styles.profile}>{children}</div>
-      <div className={styles.controls}>
-        <a href="#projects"><ArrowDown size={16} /> Scroll to explore</a>
-        {playing && cloud && <span><MousePointer2 size={14} /> Move cursor to interact</span>}
-        {(!mobile || cloud !== null) && (
-          <button type="button" onClick={() => setPaused(!paused)}>
-            {paused ? <Play size={14} /> : <Pause size={14} />}{paused ? 'Play motion' : 'Pause motion'}
-          </button>
-        )}
+      <div className={styles.stage}>
+        <div ref={mount} className={styles.cloud} style={poster} aria-hidden="true" />
+        {controls(false)}
       </div>
+      <dialog ref={lab} className={styles.lab} aria-label="Motion lab" onClose={() => setExpanded(false)}>
+        <header>
+          <h2><span aria-hidden="true">✳</span> ASAR / Motion lab</h2>
+          <button type="button" onClick={() => lab.current?.close()} aria-label="Close motion lab">
+            Back <X size={18} />
+          </button>
+        </header>
+        {expanded && mobile === false && <MotionIndex playing={playing} open={item => {
+          setClip(item);
+          dialog.current?.showModal();
+        }} />}
+        <div className={styles.labStage}>
+          <div ref={labMount} className={styles.cloud} style={poster} aria-hidden="true" />
+          {expanded && controls(true)}
+        </div>
+        <div className={styles.notes}>
+          <h3>[Intro]</h3>
+          <p>Muhammad Usman<br />AI engineer &amp; full-stack developer<br />Kotli, Pakistan</p>
+          <h3>[{form.name}]</h3>
+          <p>{playing && cloud ? 'Move your cursor or swipe across the particles to stir them. Watch the surface settle back into shape.'
+            : 'Use the arrows to explore the three shapes.'}</p>
+          <h3>[Exploring]</h3>
+          <p>Particle motion, fluid simulation and real-time rendering with Three.js.</p>
+          <h3>[Connect]</h3>
+          <a href={GITHUB} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
+        </div>
+      </dialog>
       <dialog ref={dialog} className={styles.viewer} aria-label="Motion reference"
         onClose={() => setClip(null)} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
         {clip && <div>

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Activity, ArrowDown, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness,
+  Activity, ArrowDown, ArrowRight, ArrowUpRight, BookOpen,
   Download, FolderGit2, Github, Globe2, GraduationCap, Linkedin, MapPin, MessageCircle,
 } from 'lucide-react';
 import ContactCTA from '@/components/ContactCTA';
@@ -20,15 +20,15 @@ const stats = [
 
 export default function Home() {
   return (
-    <main id="main">
+    <main id="main" className="home">
       <MotionHero>
-        <div className="availability"><span /> Available for freelance work</div>
-        <h1 id="intro">Muhammad Usman<span>.</span></h1>
-        <p className="role">AI &amp; Full-Stack Developer</p>
-        <p className="lead">I build AI assistants, machine learning tools and web apps that help people organise their work and make sense of data.</p>
+        <p className="greeting">Hello, I’m</p>
+        <h1 id="intro">Muhammad <span>Usman.</span></h1>
+        <p className="role">AI Engineer &amp; Full-Stack Developer</p>
+        <p className="lead">I’m a freelance developer based in Kotli, Pakistan. I use Python and React to build AI assistants, mobile apps and live dashboards.</p>
         <div className="actions">
-          <a className="button primary" href="#projects">View projects <ArrowDown size={16} /></a>
-          <a className="button secondary" href={CV_URL} download><Download size={16} /> Download CV</a>
+          <a className="button primary" href="#projects">View projects <ArrowDown size={17} /></a>
+          <a className="button secondary" href={CV_URL} download>Download CV <Download size={17} /></a>
         </div>
         <div className="socials">
           <a href={GITHUB} target="_blank" rel="noreferrer"><Github /> GitHub</a>
@@ -67,17 +67,12 @@ export default function Home() {
           </div>
           <div>
             <h2>About me</h2>
-            <p>I’m a software engineering student at the University of Kotli and a freelance developer. I work with clients remotely on AI features, data analysis and full-stack applications.</p>
-            <p>I like seeing a project through from the first dataset to the screen people use. For KotliMenu, that meant connecting a restaurant’s dashboard to every menu display so staff only have to make a change once.</p>
+            <p>I study software engineering at the University of Kotli. Alongside my studies, I work remotely with clients on AI features, data analysis and full-stack applications.</p>
+            <p>In ASAR-AI, I gave students the final say over their calendars. The assistant can suggest a new study schedule, but students review each change before the app saves it.</p>
             <div className="experience" id="journey">
               <div><GraduationCap /><div><h3>BS in Software Engineering</h3>
                 <p>University of Kotli, Azad Jammu &amp; Kashmir · Expected 2027</p>
               </div></div>
-              <a href={GITHUB + '/codealpha_tasks'} target="_blank" rel="noreferrer">
-                <BriefcaseBusiness /><div><h3>Machine Learning Intern <ArrowUpRight size={16} /></h3>
-                  <p>CodeAlpha · Credit scoring, tumour classification and handwriting recognition</p>
-                </div>
-              </a>
             </div>
             <Link className="text-link" href="/tech-stack">Explore my tech stack <ArrowRight /></Link>
           </div>

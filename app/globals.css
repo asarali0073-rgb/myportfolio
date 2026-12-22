@@ -115,7 +115,32 @@ img { display: block; max-width: 100% }
 .story span, .story svg, .post-arrow { color: var(--accent) }
 .story span, .story small { font-size: 14px }
 .story small { color: var(--muted) }
-.story:hover h3, .experience a:hover h3 { color: var(--accent) }
+.story:hover h3 { color: var(--accent) }
+
+/* Carry the home artwork's black and lavender palette through the page. */
+body:has(.home) {
+  --bg: #000; --panel: #0d0c10; --accent: #aa88ff; --muted: #b8b6c1; --mint: #c8b1ff;
+}
+body:has(.home) .site-header { background: #000e; border-color: #ffffff17 }
+body:has(.home) .brand img { filter: grayscale(1) brightness(1.65) }
+body:has(.home) .nav-contact {
+  color: #f4efff; background: #aa88ff0d; border-color: #aa88ff77; border-radius: 32px;
+}
+body:has(.home) .nav-contact:hover { border-color: var(--accent); background: #aa88ff24 }
+body:has(.home) .scroll-progress { background: var(--accent) }
+.home .button { border-radius: 30px }
+.home .primary { background: var(--accent); box-shadow: none; color: #110921 }
+.home .secondary { background: #0d0b11; border-color: #ffffff40 }
+.home .secondary:hover { border-color: var(--accent); background: #1c1529 }
+.home .stats, .home .band { background: #08070a }
+.home .stats svg { color: var(--accent) }
+.home .contact-cta { background: radial-gradient(ellipse at 50% 120%, #361a685c, transparent 70%) }
+@media (min-width: 1025px) {
+  body:has(.home) { --width: min(87vw, 1376px) }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  body:has(.home) { --width: 92vw }
+}
 
 /* Inner pages */
 .page-hero { background: radial-gradient(ellipse at 78% 50%, #231a434f, transparent 57%); border-bottom: 1px solid var(--line); position: relative; overflow: hidden }

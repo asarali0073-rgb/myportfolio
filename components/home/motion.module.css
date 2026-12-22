@@ -1,38 +1,134 @@
-/* Keep the shared navigation in place, with a black backdrop only on Home. */
-:global(.site-header):has(+ main .hero) { background: #000f; border-color: #202020 }
-:global(.site-header):has(+ main .hero) :global(.header-inner) { width: min(93vw, 1760px) }
-:global(.site-header):has(+ main .hero) :global(.nav-contact) {
-  border-radius: 6px; border-color: #ffffff4d; background: transparent; color: white;
-}
-:global(.site-header):has(+ main .hero) :global(.nav-contact):hover { background: #211d2b }
-
+/* The hero and the full-screen viewer share one WebGL canvas. */
 .hero {
   --code: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --lavender: #ba9aff;
-  --edge: max(3.5vw, (100vw - 1760px) / 2);
-  --bar: 66px;
+  --lavender: #aa88ff;
+  --gutter: max(6.5vw, (100vw - 1376px) / 2);
+  background: #000;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: clamp(190px, 16.4vw, 292px) minmax(0, 1fr) clamp(314px, 27.6vw, 482px);
-  grid-template-rows: minmax(0, 1fr) var(--bar);
-  align-items: center; height: max(592px, 100svh - var(--header));
-  padding-inline: var(--edge); isolation: isolate; overflow: hidden; background: #000;
+  grid-template-columns: 47% 53%;
+  padding-inline: var(--gutter);
+  min-height: calc(100svh - var(--header));
+  overflow: hidden;
 }
+.profile { position: relative; z-index: 1; align-self: center; padding: clamp(48px, 6svh, 84px) 0 }
+.profile :global(.greeting) {
+  font: 500 14px/1.4 var(--code); text-transform: uppercase; letter-spacing: .16em;
+  color: var(--accent); display: flex; align-items: center; gap: 14px;
+}
+.profile :global(.greeting)::before { content: ''; width: 42px; height: 1px; background: currentColor }
+.profile h1 {
+  font-size: clamp(60px, min(7.3vw, 12.2svh), 117px);
+  line-height: 1; font-weight: 750; color: white; letter-spacing: -.06em;
+  word-spacing: normal; margin: 20px 0 26px;
+}
+.profile h1 span {
+  display: block; width: fit-content; color: var(--lavender);
+  background: linear-gradient(108deg, #e2d6ff, #b395ff 46%, #9868fa);
+  background-clip: text; -webkit-text-fill-color: transparent;
+}
+.profile :global(.role) {
+  color: #f3efff; font-size: clamp(21px, 2vw, 32px); line-height: 1.25;
+  letter-spacing: -.036em; font-weight: 600;
+}
+.profile :global(.lead) {
+  margin: 17px 0 30px; color: #b1b0ba; max-width: 47ch;
+  font-size: clamp(16px, 1.2vw, 18px); line-height: 1.7;
+}
+.profile :global(.button) { font-size: 15px; min-height: 52px }
+.profile :global(.socials) { margin-top: 31px }
+.profile :global(.socials) a { color: #bfbcc7; font-size: 14px }
+.profile :global(.socials) a:hover { color: var(--accent) }
+.stage, .labStage { position: relative; isolation: isolate; display: grid; justify-items: center; align-items: end }
 .stage {
-  grid-area: 1 / 2; position: relative; height: 100%; pointer-events: none; z-index: -1;
-  mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+  margin-right: calc(var(--gutter) * -.42);
+  min-height: min(45vw, 645px); padding-bottom: clamp(25px, 5svh, 80px);
 }
 .cloud {
-  position: absolute; width: min(112%, max(480px, 106svh - var(--header) - var(--bar)), 1170px); aspect-ratio: 1;
-  top: 50%; left: 50%; transform: translate(-50%,-50%);
-  background: url(/motion/cloud.webp) center/cover;
-  mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
+  position: absolute; width: min(119%, max(510px, 97svh - var(--header)), 928px);
+  aspect-ratio: 1; z-index: -1; top: 46%; left: 50%;
+  transform: translate(-50%, -50%); background: center/cover no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, #000 77%, transparent);
+  pointer-events: none;
 }
 .cloud canvas { display: block; width: 100%; height: 100% }
-.index, .controls, .caption, .profile :global(.availability) {
+/* A soft lavender halo behind the individual points. */
+.cloud::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 55% 53%, #5a26dc10 20%, #723afa21 45%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.controls {
+  align-items: center; justify-content: center; display: flex; gap: 8px;
+  color: #dedbe5; user-select: none;
+}
+.controls button, .lab header button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid #ffffff35; border-radius: 100px; color: #edeaf2;
+  width: 40px; height: 40px; background: #0b0a0fcc; text-transform: inherit;
+}
+.controls button:hover, .lab header button:hover {
+  color: #fff; background: #aa88ff28; border-color: var(--lavender);
+}
+.controls svg { width: 16px; height: 16px; stroke-width: 1.7 }
+.controls .expand { margin-left: 4px; font-size: 11px; width: auto; padding: 0 17px }
+.expand svg { color: var(--lavender) }
+.formName {
+  display: flex; align-items: center; gap: 10px; padding-inline: 8px;
+  min-width: 14ch; text-align: center; justify-content: center; letter-spacing: .045em;
+}
+.formName span { color: var(--lavender) }
+.formName span::after { content: '/'; margin-left: 9px; color: #716d7c }
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile > * { animation: rise .7s cubic-bezier(.21,.79,.33,1) backwards }
+  .profile h1 { animation-delay: 70ms }
+  .profile :global(.role) { animation-delay: 140ms }
+  .profile :global(.lead) { animation-delay: 200ms }
+  .profile :global(.actions) { animation-delay: 250ms }
+  .profile :global(.socials) { animation-delay: 300ms }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(15px) }
+}
+@media (forced-colors: active) {
+  .profile h1 span { -webkit-text-fill-color: currentColor }
+}
+
+.lab {
+  inset: 0; padding: 0 clamp(22px, 3vw, 66px); width: 100%; height: 100dvh;
+  max-width: none; max-height: none; border: none; background: black; color: #ddd; text-align: left;
+  grid-template-columns: clamp(192px, 19vw, 320px) minmax(0,1fr) clamp(215px, 21vw, 365px);
+  grid-template-rows: auto minmax(0, 1fr); gap: 0 16px; overflow: hidden;
+  font: 13px/1.45 var(--code); text-transform: uppercase; letter-spacing: .02em;
+}
+.lab[open] { display: grid }
+.lab::backdrop { background: black }
+.lab header {
+  grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center;
+  padding-block: 17px; border-bottom: 1px solid #2a2a2a;
+}
+.lab header h2 {
+  display: flex; gap: 13px; align-items: center; font: 500 16px var(--code); letter-spacing: .03em;
+}
+.lab header span { font-size: 30px; color: var(--lavender) }
+.lab header button { width: auto; padding-inline: 16px }
+.labStage { grid-area: 2 / 2; padding-bottom: 6svh }
+.labStage .cloud { width: min(113%, 88svh, 1140px) }
+.notes {
+  align-self: center; grid-area: 2 / 3; overflow-y: auto; max-height: 100%; padding-block: 24px;
+}
+.notes h3 { font: inherit; margin: 2em 0 .9em; letter-spacing: .04em; color: var(--lavender) }
+.notes h3:first-child { margin-top: 0 }
+.notes p { color: #ddd; line-height: 1.5 }
+.notes a { display: flex; gap: 8px; align-items: center; width: fit-content; padding: 4px 0; text-decoration: underline }
+.notes a:hover { color: var(--lavender) }
+.index, .controls, .caption {
   font: 12px/1.35 var(--code); text-transform: uppercase; letter-spacing: .04em;
 }
 .index {
-  grid-area: 1 / 1; align-self: stretch; min-height: 0; margin-block: clamp(24px, 4svh, 60px) 20px;
+  grid-area: 2 / 1; align-self: stretch; min-height: 0; margin-block: clamp(24px, 4svh, 60px) 20px;
   display: flex; flex-direction: column; color: #eee;
 }
 .indexHeading, .caption { display: flex; justify-content: space-between; align-items: center; gap: 8px }
@@ -63,106 +159,103 @@
 .clips button:hover, .clips button:hover svg { color: var(--lavender) }
 .clips button:hover svg { transform: translate(2px,-2px) }
 
-.profile { grid-area: 1 / 3; padding-left: 2% }
-.profile :global(.availability) { font-size: 11px; letter-spacing: .07em; color: #cbcbd1 }
-.profile :global(.availability) span { width: 6px; height: 6px; box-shadow: 0 0 10px #59ecac96 }
-.profile h1 {
-  margin: 23px 0 16px; color: white; font-size: clamp(49px, 4.55vw, 82px);
-  letter-spacing: -.065em; font-weight: 700; line-height: 1.02;
-}
-.profile h1 span { color: var(--lavender) }
-.profile :global(.role) {
-  color: var(--lavender); font-size: clamp(20px, 1.65vw, 30px);
-  font-weight: 600; letter-spacing: -.035em; line-height: 1.25;
-}
-.profile :global(.lead) {
-  margin: 20px 0 28px; max-width: 38ch; color: #b8b8bf; font-size: clamp(15px, 1.13vw, 18px); line-height: 1.7;
-}
-.profile :global(.actions) { gap: 11px }
-.profile :global(.button) {
-  font-size: 14px; border-radius: 6px; min-height: 47px; padding-inline: clamp(12px, 1.23vw, 23px);
-  gap: 9px; font-weight: 700;
-}
-.profile :global(.primary) { color: #110c1b; background: var(--lavender); box-shadow: none }
-.profile :global(.secondary) { background: #090909; border-color: #3e3e42 }
-.profile :global(.secondary):hover { border-color: var(--lavender) }
-.profile :global(.socials) { margin-top: 24px; gap: clamp(15px, 1.6vw, 30px) }
-.profile :global(.socials) a { color: #c0c0c9; font-size: 13px; gap: 7px }
-.profile :global(.socials) a:hover { color: white }
-.profile :global(.socials) svg { width: 16px; height: 16px }
-
-.controls {
-  grid-area: 2 / 1 / 3 / -1; height: 100%; color: #b5b5b9; font-size: 11px; letter-spacing: .08em;
-  display: grid; grid-template-columns: 1fr auto 1fr; border-top: 1px solid #222; align-items: center;
-}
-.controls > * { display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; min-height: 44px }
-.controls a { justify-self: start }
-.controls button { justify-self: end; grid-column: 3 }
-.controls span { color: #9999a2 }
-.controls span svg, .controls a svg { color: var(--lavender) }
-.controls button:hover, .controls a:hover { color: white }
 .viewer { border-radius: 9px; width: min(91vw, 820px); padding: 0; background: #080808; border: 1px solid #333 }
 .viewer::backdrop { background: #000c; backdrop-filter: blur(12px) }
 .caption { color: white; padding: 6px 10px 6px 18px }
 .caption button { display: grid; width: 44px; height: 44px; place-items: center }
 .viewer video { display: block; width: 100%; max-height: 73svh; background: #000 }
 
-@media (min-width: 761px) and (max-height: 740px) {
-  .hero { --bar: 52px; height: max(504px, 100svh - var(--header)) }
-  .index { margin-block: 16px 10px }
-  .tags { margin-block: 10px 16px }
-  .profile h1 { font-size: clamp(46px, 4.45vw, 62px); margin: 16px 0 12px }
-  .profile :global(.lead) { margin: 14px 0 20px; font-size: 15px }
-  .profile :global(.socials) { margin-top: 13px }
+@media (min-width: 761px) and (max-height: 720px) {
+  .profile { padding-block: 32px }
+  .profile h1 { margin-block: 14px 20px; font-size: min(7.6vw, 11.5svh, 84px) }
+  .profile :global(.role) { font-size: min(2.2vw, 25px) }
+  .profile :global(.lead) { font-size: 16px; margin-block: 14px 22px }
+  .profile :global(.socials) { margin-top: 18px }
+  .stage { min-height: 490px; padding-bottom: 24px }
+  .index { margin-top: 14px }
+  .notes { font-size: 12px }
+  .notes h3 { margin-block: 1.4em .6em }
 }
-@media (min-width: 761px) and (max-width: 1160px) {
-  .hero { --edge: 2.8vw; grid-template-columns: 18vw 1fr min(32vw, 325px) }
-  .cloud { width: 115% }
-  .indexHeading h2 { font-size: 11px }
-  .tags button { font-size: 10px; padding-inline: 7px }
-  .profile h1 { font-size: 5.3vw }
-  .profile :global(.button) { font-size: 13px; min-height: 44px; gap: 6px; padding-inline: 11px }
-}
-@media (min-width: 761px) and (max-width: 885px) {
-  .hero { grid-template-columns: 155px 1fr 255px }
-  .profile :global(.actions) { gap: 6px }
-  .profile :global(.button) { font-size: 12px; padding-inline: 7px }
-  .profile :global(.socials) { gap: 11px }
-  .profile :global(.socials) a { gap: 5px; font-size: 12px }
-  .indexHeading h2 { max-width: 11ch }
+@media (min-width: 761px) and (max-width: 1024px) {
+  .hero { --gutter: 4vw }
+  .profile h1 { font-size: 7.65vw }
+  .profile :global(.role) { font-size: 2.35vw }
+  .profile :global(.lead) { font-size: 15px }
+  .profile :global(.button) { min-height: 46px; padding-inline: 15px; font-size: 14px; gap: 8px }
+  .profile :global(.socials) { gap: 16px }
+  .profile :global(.socials) a { font-size: 13px; gap: 6px }
+  .controls { font-size: 11px; gap: 5px }
+  .controls .expand { padding-inline: 12px }
+  .stage { align-self: center; height: min(100%, 66vw) }
+  .stage .cloud { top: 43% }
+  .lab { grid-template-columns: 185px 1fr 190px; font-size: 12px }
 }
 @media (max-width: 760px) {
-  :global(.site-header):has(+ main .hero) :global(.header-inner) { width: var(--width) }
   .hero {
-    --edge: 5.5vw; --bar: 56px;
-    grid-template-columns: 100%; grid-template-rows: 1fr auto var(--bar);
-    min-height: calc(100svh - var(--header)); height: auto;
+    --gutter: 5.5vw;
+    grid-template-columns: 100%; grid-template-rows: auto 1fr;
+    text-align: center;
   }
-  .stage { grid-area: 1 / 1; min-height: clamp(210px, 100svh - 530px, 52svh); mask-image: none }
-  .cloud { height: min(107%, 103vw); width: auto }
-  .profile { grid-area: 2 / 1; padding: 8px 0 22px; text-align: center }
-  .profile :global(.availability), .profile :global(.actions), .profile :global(.socials) { justify-content: center }
-  .profile :global(.availability) { font-size: 10px }
-  .profile h1 { margin: 15px 0 8px; font-size: min(9.35vw, 55px); line-height: 1.08 }
-  .profile :global(.role) { font-size: clamp(19px, 5.5vw, 26px) }
-  .profile :global(.lead) { margin: 14px auto 21px; font-size: 15px; line-height: 1.6; text-wrap: balance; max-width: 44ch }
-  .profile :global(.button) { padding-inline: 15px; min-height: 46px; gap: 7px }
-  .profile :global(.socials) { margin: 13px 0 0; gap: 22px }
-  .controls { grid-area: 3 / 1; font-size: 10px; grid-template-columns: 1fr auto 1fr; letter-spacing: .04em }
-  .controls > * { gap: 6px; white-space: nowrap }
-  .controls span { display: none }
+  .profile { padding: clamp(32px, 5svh, 50px) 0 0 }
+  .profile :global(.greeting), .profile :global(.actions), .profile :global(.socials) { justify-content: center }
+  .profile :global(.greeting) { font-size: 12px; gap: 10px }
+  .profile :global(.greeting)::before, .profile :global(.greeting)::after {
+    content: ''; width: 28px; height: 1px; background: currentColor;
+  }
+  .profile h1 { font-size: min(12.7vw, 66px); margin: 14px 0 16px; line-height: 1.01 }
+  .profile h1 span { margin-inline: auto }
+  .profile :global(.role) { font-size: clamp(17px, 4.9vw, 24px) }
+  .profile :global(.lead) { margin: 13px auto 20px; font-size: 15px; line-height: 1.55; text-wrap: balance }
+  .profile :global(.actions) { gap: 10px }
+  .profile :global(.button) { padding-inline: 16px; min-height: 45px; gap: 8px; font-size: 14px }
+  .profile :global(.socials) { margin: 10px 0 0; gap: 20px }
+  .profile :global(.socials) a { gap: 6px; font-size: 13px }
+  .stage {
+    margin-right: 0; min-height: clamp(270px, 100svh - 495px, 490px); padding-bottom: 22px;
+  }
+  .cloud { top: calc(50% - 32px); height: calc(110% - 69px); max-height: 104vw; width: auto }
+  .controls { font-size: 11px; gap: 5px }
+  .formName { padding-inline: 3px; gap: 5px; min-width: 11ch }
+  .formName span::after { margin-left: 5px }
+  .controls .expand { margin-left: 0; font-size: 10px; padding-inline: 11px }
+  .lab {
+    grid-template-columns: 100%; grid-template-rows: auto 1fr auto;
+    padding: 0 5vw; font-size: 12px; overflow-y: auto;
+  }
+  .lab header { padding-block: 12px }
+  .lab header h2 { font-size: 13px; gap: 8px }
+  .lab header button { padding-inline: 12px }
+  .labStage { grid-area: 2 / 1; min-height: 252px; padding-bottom: 12px }
+  .labStage .cloud { height: calc(110% - 48px); width: auto; max-height: 100vw; top: calc(50% - 24px) }
+  .notes {
+    grid-area: 3 / 1; display: grid; grid-template-columns: auto 1fr; gap: 14px 10px;
+    padding-block: 18px; border-top: 1px solid #292929; align-items: start;
+  }
+  .notes h3 { margin: 0 }
+  .notes a { grid-column: 2 }
 }
-@media (max-width: 370px) {
-  .profile :global(.actions) { gap: 8px }
-  .profile :global(.button) { padding-inline: 10px; font-size: 13px }
-  .profile :global(.socials) { gap: 13px }
-  .profile :global(.socials) a { font-size: 12px; gap: 5px }
+@media (max-width: 760px) and (max-height: 750px) {
+  .profile { padding-top: 21px }
+  .profile h1 { font-size: min(11.6vw, 54px); margin-block: 10px 12px }
+  .profile :global(.lead) { margin-block: 10px 15px; font-size: 14px }
+  .profile :global(.socials) { margin-top: 5px }
+  .stage { min-height: 225px; padding-bottom: 10px }
+  .cloud { top: calc(50% - 24px); height: calc(110% - 50px) }
 }
-@media (max-width: 760px) and (max-height: 670px) {
-  .hero { --bar: 46px }
-  .stage { min-height: 172px }
-  .profile { padding-block: 4px 10px }
-  .profile h1 { margin-block: 10px 6px }
-  .profile :global(.lead) { margin-block: 11px 15px; font-size: 14px }
-  .profile :global(.socials) { margin-top: 8px }
+@media (max-width: 760px) and (max-height: 600px) {
+  .profile h1 { font-size: min(9.35vw, 42px) }
+  .profile h1 span { display: inline }
+  .profile :global(.greeting) { font-size: 10px }
+  .profile :global(.lead) { line-height: 1.45 }
+}
+@media (max-width: 390px) {
+  .profile :global(.button) { padding-inline: 11px; font-size: 13px; gap: 6px }
+  .profile :global(.socials) { gap: 14px }
+  .profile :global(.socials) a { font-size: 12px }
+  .controls .expand { font-size: 10px; gap: 6px; padding-inline: 9px }
+  .formName span { display: none }
+  .formName { padding: 0; min-width: 10ch; font-size: 10px }
+}
+@media (max-width: 345px) {
+  .controls .expand { font-size: 0; gap: 0; width: 40px }
 }

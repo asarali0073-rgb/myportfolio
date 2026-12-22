@@ -92,13 +92,6 @@ export const projects: Project[] = [
     image: '/images/projects/x-jeans-club.webp', alt: 'Runway of models wearing X Jeans Club outfits', repo: repo('Jeans-clab'), demo: 'https://jeans-clab.vercel.app'
   },
   {
-    slug: 'codealpha', title: 'CodeAlpha ML Internship', kind: 'Machine learning & deep learning', category: 'AI & Data',
-    text: 'Three internship projects covering credit risk, tumour classification and handwritten character recognition.',
-    points: ['CNN reads 47 handwritten character classes with 88% accuracy', 'Credit-risk random forest with 0.84 ROC-AUC', 'Tumour classifiers with 96–97% test accuracy'],
-    stack: ['Python', 'TensorFlow', 'Keras', 'scikit-learn'],
-    image: '/images/projects/codealpha.webp', alt: 'Handwritten characters with the model’s predictions', repo: repo('codealpha_tasks')
-  },
-  {
     slug: 'data-science', title: 'Data Science Collection', kind: 'Nine data projects', category: 'AI & Data',
     text: 'Nine data projects that build up from cleaning and visualization to forecasting, clustering and a Flask web app.',
     points: ['Cleaning, EDA and dashboards', 'K-means customer segmentation and time-series analysis', 'Discount predictor served through Flask, with tests'],
@@ -116,16 +109,11 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter(p => p.featured);
 
-const folder = (name: string, path: string) => `${repo(name)}/tree/main/${path.split('/').map(encodeURIComponent).join('/')}`;
-const ca = (path: string) => folder('codealpha_tasks', path);
-const ds = (path: string) => folder('Data-Science-Projects-Portfolio', path);
+const ds = (path: string) => `${repo('Data-Science-Projects-Portfolio')}/tree/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 
 export const notebooks: { group: string; items: { title: string; text: string; href: string }[] }[] = [
   {
-    group: 'Machine learning & deep learning', items: [
-      { title: 'Handwritten character recognition', text: 'CNN on EMNIST Balanced, 47 classes', href: ca('CodeAlpha_Handwritten_Character_Recognition') },
-      { title: 'Breast cancer prediction', text: 'Benign or malignant, four models compared', href: ca('CodeAlpha_Disease Prediction from Medical Data') },
-      { title: 'Credit scoring model', text: 'Loan default risk on “Give Me Some Credit”', href: ca('CodeAlpha_Credit Scoring Model') },
+    group: 'Machine learning', items: [
       { title: 'House price prediction', text: 'Linear, decision-tree and random-forest regression', href: ds('Advanced_level_tasks/8-Machine Learning Model-M.Usman') },
       { title: 'Amazon discount predictor', text: 'End-to-end project with a Flask app', href: ds('Advanced_level_tasks/9-End-to-End Data Science Project-M.Usman') },
       { title: 'Customer segmentation', text: 'K-means clustering on store customers', href: ds('Intermediate_level_tasks/6-Customer segmention-M.Usman') }

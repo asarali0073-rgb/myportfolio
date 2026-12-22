@@ -14,7 +14,7 @@ const channels = [
   { icon: Linkedin, title: 'LinkedIn', description: 'Muhammad Usman', url: LINKEDIN },
   { icon: Github, title: 'GitHub', description: 'asarali0073-rgb', url: GITHUB },
   { icon: FolderGit2, title: 'Data science', description: 'Browse notebooks on GitHub', url: DS_PORTFOLIO },
-  { icon: Download, title: 'Download CV', description: 'Experience and education · PDF', url: CV_URL },
+  { icon: Download, title: 'Download CV', description: 'Skills, projects and education · PDF', url: CV_URL },
 ];
 
 export default function ContactPage() {
