@@ -3,7 +3,7 @@ import {
   ShaderMaterial, Vector2, WebGLRenderer, WebGLRenderTarget,
 } from 'three';
 
-// In this square viewport, RG carries velocity in grid cells per second and B
+// In the artwork's local coordinates, RG carries velocity in grid cells per second and B
 // carries the cursor trail. Packing them lets them share the advection pass.
 const common = /* glsl */ `
   varying vec2 uv0;
@@ -80,6 +80,10 @@ export function createFlow(renderer: WebGLRenderer, mobile: boolean) {
   let active = 0;
   return {
     move(x: number, y: number, width: number, pressed: boolean) {
+      if (x < -0.2 || x > 1.2 || y < -0.2 || y > 1.2) {
+        lastMove = -Infinity;
+        return;
+      }
       const now = performance.now();
       const dest = uniforms.end.value.set(x, y);
       if (!uniforms.radius.value) uniforms.start.value.copy(previous);

@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { navLinks } from '@/lib/site';
 import Brand from './Brand';
 
-export default function Navbar() {
+export default function Navbar({ liveDemoCount }: { liveDemoCount: number }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -41,7 +41,15 @@ export default function Navbar() {
   return (
     <header className="site-header" ref={header}>
       <div className="wrap header-inner">
-        <Brand onClick={close} />
+        {pathname === '/' ? (
+          <Link className="motion-brand" href="/" aria-label="ASAR home" onClick={close}>
+            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18.5" stroke="currentColor" strokeWidth="1.6" fill="none" />
+              <path fill="currentColor" d="M20 4 22.1 14.9 31.3 8.7 25.1 17.9 36 20 25.1 22.1 31.3 31.3 22.1 25.1 20 36 17.9 25.1 8.7 31.3 14.9 22.1 4 20 14.9 17.9 8.7 8.7 17.9 14.9Z" />
+            </svg>
+            <span>ASAR<small>Developer portfolio</small></span>
+          </Link>
+        ) : <Brand onClick={close} />}
         <button className="menu-toggle" ref={toggle} type="button" onClick={() => setOpen(!open)}
           aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close menu' : 'Open menu'}>
           {open ? <X /> : <Menu />}
@@ -57,9 +65,16 @@ export default function Navbar() {
             );
           })}
         </nav>
-        <Link className="nav-contact" href="/lets-talk" onClick={close}>
-          Let’s talk <ArrowUpRight size={16} />
-        </Link>
+        {pathname === '/' ? (
+          <Link className="demo-count" href="/projects?demo=1" onClick={close}
+            aria-label={`View ${liveDemoCount} live demos`}>
+            Live demos <span>{String(liveDemoCount).padStart(2, '0')}</span>
+          </Link>
+        ) : (
+          <Link className="nav-contact" href="/lets-talk" onClick={close}>
+            Let’s talk <ArrowUpRight size={16} />
+          </Link>
+        )}
       </div>
     </header>
   );

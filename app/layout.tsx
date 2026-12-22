@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollProgress from '@/components/ScrollProgress';
 import { SITE_URL } from '@/lib/site';
+import { liveDemoCount } from '@/lib/projects';
 
 const sans = Manrope({ subsets: ['latin'], variable: '--font-sans' });
 const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en" className={`${sans.variable} ${mono.variable}`}><body id="top">
     <a className="skip" href="#main">Skip to content</a>
     <ScrollProgress />
-    <Navbar />
+    <Navbar liveDemoCount={liveDemoCount} />
     {children}
     <Footer />
   </body></html>;

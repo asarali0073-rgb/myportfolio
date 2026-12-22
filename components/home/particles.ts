@@ -1,12 +1,13 @@
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, PerspectiveCamera, Points,
-  Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
+  Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer,
 } from 'three';
 import { createFlow } from './flow';
 
 const vertexShader = /* glsl */ `
   uniform float time, pointScale, light, strands;
   uniform vec3 weights;
+  uniform vec4 viewport;
   uniform sampler2D flow;
   attribute vec4 seed;
   varying vec3 tint;
@@ -55,7 +56,7 @@ const vertexShader = /* glsl */ `
     float t = time * 0.33;
     float u = seed.x * tau + t * 0.44;
     float v = (floor(seed.y * strands)+0.5) * tau / strands;
-    float dust = pow(seed.w, 16.);
+    float dust = pow(seed.w, 18.);
     vec3 p = vec3(0.);
     if(weights.x>0.) p += weights.x * ring(u,v,t);
     if(weights.y>0.) p += weights.y * sphere(u,v,t);
@@ -64,8 +65,11 @@ const vertexShader = /* glsl */ `
     // Keep most points on fine filaments and let a few drift off the surface.
     p += position * (0.0008 + pow(seed.w,4.) * 0.018 + dust * 0.38);
     p += (0.009 + dust*0.065) * sin(p.yzx*7. + t + sin(p.zxy*4. + t));
-    float gather = smoothstep(0., 1., time/(0.7+seed.w*1.35));
-    p += position * (1.-gather) * 0.54;
+    float gather = smoothstep(0., 1., time/(0.85+seed.w*1.95));
+    p += position * (1.-gather) * 1.1;
+    // Loose particles drift out past the silhouette.
+    float loose = pow(seed.w, 76.);
+    p.xy += turn(t*0.15) * position.xy * loose * vec2(2.5,1.2);
 
     vec4 view = modelViewMatrix * vec4(p,1.);
     vec4 clip = projectionMatrix * view;
@@ -74,14 +78,17 @@ const vertexShader = /* glsl */ `
     vec2 drift = field.xy * field.z * (0.0008+0.003*seed.z);
     view.xy += turn(position.z*0.85)*drift;
     gl_Position = projectionMatrix * view;
+    // Project the square flow field into the full hero without stretching it.
+    gl_Position.xy = gl_Position.xy*viewport.xy + viewport.zw*gl_Position.w;
 
     float glint = pow(seed.z,24.);
     float sparkle = 0.5+0.3*sin(time*3.+seed.y*200.);
     float stripe = 0.48+0.25*cos(4.*v+u+t) + 0.85*pow(0.5+0.5*cos(15.*v),6.);
     float shade = (0.94+0.54*p.z+0.18*p.y)*(stripe+0.22*cos(9.*v-t+3.*u));
-    vec3 pearl = mix(vec3(0.42,0.21,1.),vec3(1.,0.98,1.),smoothstep(-0.32,0.81,p.z+0.25*p.y));
-    tint = mix(pearl,vec3(0.69,0.48,1.),glint);
-    tint *= light * max(0.09,shade) * (0.6+0.6*seed.z + sparkle*glint*2. + 0.58*dust);
+    vec3 pearl = mix(vec3(0.58,0.54,0.72),vec3(1.,0.98,1.),smoothstep(-0.32,0.81,p.z+0.25*p.y));
+    tint = mix(pearl,vec3(0.57,0.32,1.),glint);
+    tint *= light * max(0.09,shade) * (0.52+0.58*seed.z + sparkle*glint*2.8 + 0.34*dust);
+    tint *= 1. - loose * 0.7;
     gl_PointSize = max(1., pointScale * (1.7+0.75*seed.z+glint*1.2) * 6./-view.z);
   }
 `;
@@ -97,8 +104,9 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-export function createParticles(mount: HTMLElement, mobile: boolean) {
+export function createParticles(mount: HTMLElement, frameBox: HTMLElement, mobile: boolean) {
   const canvas = document.createElement('canvas');
+  canvas.id = 'bg';
   const context = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
   if (!context || !context.getExtension('EXT_color_buffer_float')) return null;
   const renderer = new WebGLRenderer({ canvas, context });
@@ -116,11 +124,12 @@ export function createParticles(mount: HTMLElement, mobile: boolean) {
 
   const weights = new Vector3(1,0,0);
   const target = weights.clone();
+  const viewport = new Vector4();
   const material = new ShaderMaterial({
     vertexShader, fragmentShader, transparent: true, depthWrite: false, blending: AdditiveBlending,
     uniforms: {
       time: { value: 0 }, flow: { value: null },
-      weights: { value: weights }, strands: { value: mobile ? 80 : 120 },
+      weights: { value: weights }, viewport: { value: viewport }, strands: { value: mobile ? 80 : 120 },
       light: { value: mobile ? 0.67 : 0.45 }, pointScale: { value: 1 },
     },
   });
@@ -129,23 +138,30 @@ export function createParticles(mount: HTMLElement, mobile: boolean) {
   scene.add(cloud);
   const gaze = new Vector2();
   function move(event: PointerEvent) {
-    const { left, top, width } = mount.getBoundingClientRect();
+    const { left, top, width } = frameBox.getBoundingClientRect();
     if (!width) return;
     const x = (event.clientX - left) / width;
     const y = 1 - (event.clientY - top) / width;
-    gaze.set(0.5 - x, y - 0.5).clampScalar(-0.65, 0.65);
+    gaze.set(1 - 2 * event.clientX / window.innerWidth, 1 - 2 * event.clientY / window.innerHeight);
     fluid.move(x, y, width, event.type === 'pointerdown');
   }
   function resize() {
-    const side = Math.min(1600, Math.round(mount.clientWidth * Math.min(devicePixelRatio, 2)));
-    if (!side) return;
-    renderer.setSize(side, side, false);
-    material.uniforms.pointScale.value = side / (mobile ? 470 : 790);
+    const { width, height, top, left } = mount.getBoundingClientRect();
+    const box = frameBox.getBoundingClientRect();
+    const side = box.width;
+    if (!side || !width || !height) return;
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3600000 / (width * height)));
+    viewport.set(side / width, side / height,
+      (2 * (box.left - left) + side) / width - 1,
+      1 - (2 * (box.top - top) + side) / height);
+    renderer.setSize(Math.round(width * ratio), Math.round(height * ratio), false);
+    material.uniforms.pointScale.value = side * ratio / (mobile ? 470 : 790);
     if (!frame) renderer.render(scene, camera);
   }
   let last = 0, frame = 0;
   const observer = new ResizeObserver(resize);
   observer.observe(mount);
+  observer.observe(frameBox);
   camera.position.z = 6;
   resize();
   function render(now: number) {
@@ -156,8 +172,8 @@ export function createParticles(mount: HTMLElement, mobile: boolean) {
     const easing = 1 - Math.exp(-3 * dt);
     weights.lerp(target, 1 - Math.exp(-5 * dt));
     if (weights.distanceToSquared(target) < 0.00001) weights.copy(target);
-    camera.position.x += (gaze.x * 1.5 - camera.position.x) * easing;
-    camera.position.y += (gaze.y * 2 - camera.position.y) * easing;
+    camera.position.x += (gaze.x - camera.position.x) * easing;
+    camera.position.y += (gaze.y * 1.5 - camera.position.y) * easing;
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
     frame = requestAnimationFrame(render);
@@ -175,14 +191,6 @@ export function createParticles(mount: HTMLElement, mobile: boolean) {
     last = frame = 0;
   }
   return {
-    attach(element: HTMLElement) {
-      if (element === mount) return;
-      observer.unobserve(mount);
-      mount = element;
-      mount.appendChild(canvas);
-      observer.observe(mount);
-      resize();
-    },
     setShape(index: number) {
       target.set(0,0,0).setComponent(index, 1);
       if (!frame) {

@@ -117,30 +117,59 @@ img { display: block; max-width: 100% }
 .story small { color: var(--muted) }
 .story:hover h3 { color: var(--accent) }
 
-/* Carry the home artwork's black and lavender palette through the page. */
+/* The home navigation sits above the full-viewport scene. */
 body:has(.home) {
   --bg: #000; --panel: #0d0c10; --accent: #aa88ff; --muted: #b8b6c1; --mint: #c8b1ff;
+  --edge: clamp(24px, 2.35vw, 46px);
+  --header: 88px;
+  --code: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  overflow: hidden;
 }
-body:has(.home) .site-header { background: #000e; border-color: #ffffff17 }
-body:has(.home) .brand img { filter: grayscale(1) brightness(1.65) }
-body:has(.home) .nav-contact {
-  color: #f4efff; background: #aa88ff0d; border-color: #aa88ff77; border-radius: 32px;
+body:has(.home) :is(.footer, .scroll-progress) { display: none }
+body:has(.home) .site-header {
+  position: absolute; inset: 0 0 auto;
+  background: transparent; backdrop-filter: none; border: none;
+  font: 13px/1.35 var(--code); text-transform: uppercase; letter-spacing: .02em;
 }
-body:has(.home) .nav-contact:hover { border-color: var(--accent); background: #aa88ff24 }
-body:has(.home) .scroll-progress { background: var(--accent) }
-.home .button { border-radius: 30px }
+body:has(.home) .header-inner { width: calc(100% - 2 * var(--edge)); height: var(--header) }
+.motion-brand, .demo-count { display: inline-flex; align-items: center; gap: 14px }
+.motion-brand { justify-self: start; font-size: 20px; line-height: 1; color: #fff }
+.motion-brand small { display: block; font-size: 11px; margin-top: 4px; color: #aaa }
+.demo-count { justify-self: end; color: #bcbcbc; font-size: 12px }
+.demo-count span {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid #323232; border-radius: 50%; background: #0a0a0a; color: #fff;
+  font-size: 14px; transition: border-color .25s;
+}
+.demo-count:hover span { border-color: var(--accent) }
+body:has(.home) .nav-links a { font: inherit; color: #b9b9b9 }
+body:has(.home) .nav-links a:is(:hover,[aria-current]) { color: #fff }
+body:has(.home) .nav-links a[aria-current]::after { height: 1px; inset-inline: 0 }
+@media (max-width: 1000px) {
+  .motion-brand small { font-size: 10px }
+  .motion-brand, .demo-count { gap: 9px }
+  body:has(.home) .site-header { font-size: 12px }
+}
+@media (max-width: 800px) {
+  body:has(.home) { --edge: clamp(16px, 5vw, 24px); --header: 70px }
+  body:has(.home) .nav-open { padding-inline: var(--edge); box-shadow: 0 12px 18px #000c }
+  body:has(.home) .nav-open a { font-size: 14px }
+  .motion-brand svg, .demo-count span { width: 36px; height: 36px }
+  .motion-brand { font-size: 18px }
+  .demo-count { grid-column: 2; grid-row: 1; font-size: 10px }
+}
+@media (max-width: 420px) {
+  .demo-count { font-size: 0; gap: 0 }
+}
+@media (max-height: 650px) {
+  body:has(.home) { --header: 64px }
+}
 .home .primary { background: var(--accent); box-shadow: none; color: #110921 }
 .home .secondary { background: #0d0b11; border-color: #ffffff40 }
 .home .secondary:hover { border-color: var(--accent); background: #1c1529 }
-.home .stats, .home .band { background: #08070a }
+.home .stats { background: #08070a }
 .home .stats svg { color: var(--accent) }
 .home .contact-cta { background: radial-gradient(ellipse at 50% 120%, #361a685c, transparent 70%) }
-@media (min-width: 1025px) {
-  body:has(.home) { --width: min(87vw, 1376px) }
-}
-@media (min-width: 761px) and (max-width: 1024px) {
-  body:has(.home) { --width: 92vw }
-}
 
 /* Inner pages */
 .page-hero { background: radial-gradient(ellipse at 78% 50%, #231a434f, transparent 57%); border-bottom: 1px solid var(--line); position: relative; overflow: hidden }

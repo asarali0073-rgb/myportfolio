@@ -3,7 +3,7 @@
 A responsive personal portfolio built with **Next.js App Router**, React, TypeScript, three.js and custom CSS.
 
 ## Pages
-- `/` Home — developer introduction, interactive 3D artwork, motion lab, CV, project highlights, education, recent posts and contact links
+- `/` Home — full-screen interactive particle scene, filterable motion references, developer introduction and CV. Full profile opens the bio, education, selected projects and recent posts.
 - `/tech-stack` — full tech stack in detail with an interactive 3D sphere
 - `/projects` — searchable projects, category filters, technical details, related posts and data notebooks. Use `/projects?demo=1` to show only projects with public demos.
 - `/blog` — posts about the projects, one page each; add new posts in `lib/blog.ts`
@@ -13,7 +13,7 @@ A responsive personal portfolio built with **Next.js App Router**, React, TypeSc
 ## Updating content
 - Edit contact details and skills in `lib/site.ts`. Replace `public/muhammad-usman-cv.pdf` when experience or contact details change.
 - Add projects to `lib/projects.ts` and put 16:10 images in `public/images/projects/`. Set `featured: true` to include a project on the home page. Set `article` to the slug of a related post and `demo` to a working public URL. Counts update automatically.
-- The homepage animation and motion lab live in `components/home/`. Inner pages use three.js in `components/PageCanvas.tsx` and `components/TechSphere.tsx`. The content remains usable without WebGL.
+- The full-screen scene and video index live in `components/home/`. Inner pages use three.js in `components/PageCanvas.tsx` and `components/TechSphere.tsx`. The content remains usable without WebGL.
 
 ## Not included yet
 - Backend / database, email address
@@ -48,4 +48,4 @@ npm run start
 - Confirm the CV and project links are up to date.
 
 ## Visual assets
-The motion lab uses local reference clips and posters in `public/motion/`. The original portal artwork illustrates the portfolio entry in the project library.
+The home page uses local reference clips and posters in `public/motion/`. The original portal artwork illustrates the portfolio entry in the project library.

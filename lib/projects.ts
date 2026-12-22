@@ -108,6 +108,7 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter(p => p.featured);
+export const liveDemoCount = projects.filter(p => p.demo).length;
 
 const ds = (path: string) => `${repo('Data-Science-Projects-Portfolio')}/tree/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 
